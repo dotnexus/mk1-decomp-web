@@ -7,6 +7,10 @@
     START: 10, COIN: 11
   };
 
+  // Public-site mode (see make_site.ps1): neutral branding, no game-specific guide or cheats.
+  const PUBLIC_SITE = !!(window.MK1_CONFIG && window.MK1_CONFIG.publicSite);
+  const SITE_NAME = "T-Unit Player";
+
   // ---- Language (ES / EN) ----
   const I18N = {
     es: {
@@ -60,6 +64,22 @@
       fatality: "Fatality", specials: "Special moves", requirements: "Requirements", paused: "PAUSED", in_menu: "MENU"
     }
   };
+  if (PUBLIC_SITE) {
+    Object.assign(I18N.es, {
+      loading: "Cargando...", missing_rom: "Cargá o arrastrá tu propio romset (.zip) para jugar.",
+      missing_short: "Falta la ROM", rom_not_found: "No se encontró un romset compatible. Cargalo desde Menú › Opciones o arrastralo acá.",
+      load_first: "Primero cargá tu romset.", drop: "Soltá tu archivo .zip acá", violence: "Violencia extrema",
+      about_desc: "Reproductor de navegador para placas arcade Midway T-Unit, hecho desde cero con WebAssembly. No incluye juegos ni ROMs: tus archivos se procesan en tu propio navegador y nunca se suben a ningún servidor. Usalo solo con ROMs que tengas derecho a usar.",
+      license_text: "Código bajo CC BY-NC-SA 4.0 © 2026 DotNexus: uso no comercial, con crédito y misma licencia en los derivados. Proyecto independiente, sin afiliación con los titulares de ningún juego, marca o personaje."
+    });
+    Object.assign(I18N.en, {
+      loading: "Loading...", missing_rom: "Load or drop your own romset (.zip) to play.",
+      missing_short: "ROM missing", rom_not_found: "No compatible romset found. Load it from Menu › Options or drop it here.",
+      load_first: "Load your romset first.", drop: "Drop your .zip file here", violence: "Extreme violence",
+      about_desc: "A browser player for Midway T-Unit arcade boards, built from scratch with WebAssembly. It includes no games or ROMs: your files are processed in your own browser and never uploaded to any server. Only use ROMs you have the right to use.",
+      license_text: "Code under CC BY-NC-SA 4.0 © 2026 DotNexus: non-commercial use, with credit, and derivatives under the same license. Independent project, not affiliated with the owners of any game, trademark or character."
+    });
+  }
   let lang = (() => {
     try { const v = localStorage.getItem("mk1.lang"); if (v === "es" || v === "en") return v; } catch (_) {}
     return (navigator.language || "es").toLowerCase().startsWith("es") ? "es" : "en";
@@ -416,14 +436,35 @@
     card.append(h2, sub, fatGroup, spGroup);
   }
 
+  function applyPublicBranding() {
+    document.title = SITE_NAME;
+    const main = document.querySelector(".title-main");
+    const year = document.querySelector(".title-year");
+    if (main) main.textContent = "T-Unit";
+    if (year) year.textContent = "Player";
+    const about = document.getElementById("about-title");
+    if (about) about.textContent = SITE_NAME;
+    for (const sel of ['[data-tab="moves"]', "#panel-moves"]) {
+      const el = document.querySelector(sel);
+      if (el) el.remove();
+    }
+    const pit = document.querySelector('[data-cheat="pit"]');
+    if (pit && pit.closest("label")) pit.closest("label").remove();
+    const bar = document.querySelector(".tab-bar");
+    if (bar) bar.style.gridTemplateColumns = "repeat(4, 1fr)";
+  }
+
   function applyLanguage() {
     document.documentElement.lang = lang;
     document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
     document.querySelectorAll("[data-i18n-title]").forEach((el) => { el.title = t(el.dataset.i18nTitle); });
     langSelect.value = lang;
-    renderFighterPills();
-    renderFighterCard();
+    if (!PUBLIC_SITE) {
+      renderFighterPills();
+      renderFighterCard();
+    }
   }
+  if (PUBLIC_SITE) applyPublicBranding();
   applyLanguage();
   langSelect.addEventListener("change", () => {
     lang = langSelect.value === "en" ? "en" : "es";
@@ -759,6 +800,7 @@
 
   // Periodic FPS & shader sync
   setInterval(() => {
+    if (PUBLIC_SITE && document.title !== SITE_NAME) document.title = SITE_NAME; // the engine resets it
     if (!runtimeReady) return;
     const state = Module._web_get_state ? Module._web_get_state() : 0;
     const fps = Module._web_get_fps ? Module._web_get_fps() : 0;
@@ -771,7 +813,7 @@
 
   // ---- Emscripten Module Config + IDBFS preRun ----
   // Bump together with the ?v= query strings in index.html so browsers fetch fresh builds.
-  const ASSET_VERSION = "7";
+  const ASSET_VERSION = "8";
 
   window.Module = {
     canvas: canvasEl,

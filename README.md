@@ -95,6 +95,17 @@ A headless smoke test boots the game in Node and checks that it reaches the titl
 .\tests\run_boot_smoke.ps1
 ```
 
+### Publishing a website
+
+`make_site.ps1` generates `dist/site`, a neutral build ("T-Unit Player") with no game name, no fighter guide and no ROMs, ready for any static host (GitHub Pages, Cloudflare Pages, Netlify):
+
+```powershell
+.uild_web.ps1
+.\make_site.ps1
+```
+
+Visitors load their own romset in their browser; it is never uploaded. Do not add ROMs to the site and do not use game logos or artwork.
+
 ### Project status
 
 This repository is **archived** and read-only: issues and pull requests are closed. Feel free to fork it.
@@ -182,6 +193,17 @@ Una prueba de humo sin interfaz arranca el juego en Node y verifica que llegue a
 ```powershell
 .\tests\run_boot_smoke.ps1
 ```
+
+### Publicar un sitio web
+
+`make_site.ps1` genera `dist/site`, una versión neutra («T-Unit Player») sin el nombre del juego, sin la guía de personajes y sin ROMs, lista para cualquier hosting estático (GitHub Pages, Cloudflare Pages, Netlify):
+
+```powershell
+.uild_web.ps1
+.\make_site.ps1
+```
+
+Cada visitante carga su propio romset en su navegador y nunca se sube a ningún lado. No agregues ROMs al sitio ni uses logos o imágenes del juego.
 
 ### Estado del proyecto
 

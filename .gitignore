@@ -6,3 +6,4 @@ web/mk1.wasm
 *.zip
 *.bin
 *.rom
+dist/
