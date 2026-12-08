@@ -1,0 +1,8 @@
+mkzip/
+web/roms/
+build/
+web/mk1.js
+web/mk1.wasm
+*.zip
+*.bin
+*.rom

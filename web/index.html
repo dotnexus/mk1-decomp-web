@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0608">
+  <title>MK 1 · 1992</title>
+  <link rel="stylesheet" href="styles.css?v=6">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="emblem" aria-hidden="true"></span>
+      <h1><span class="title-main">MK 1</span> <span class="title-year">1992</span></h1>
+      <span id="fps-badge" class="badge" aria-label="FPS">-- FPS</span>
+      <span id="status" class="status" role="status" aria-live="polite">Iniciando WebAssembly...</span>
+    </div>
+
+    <div class="toolbar">
+      <button id="fs-btn" type="button" class="btn top-btn" data-i18n-title="fullscreen" title="Pantalla completa">
+        <span class="top-ico" aria-hidden="true">⛶</span><span class="top-label" data-i18n="fullscreen">Pantalla completa</span>
+      </button>
+      <button id="menu-btn" type="button" class="btn btn-primary top-btn" aria-expanded="true" data-i18n-title="menu" title="Menú">
+        <span class="top-ico" aria-hidden="true">☰</span><span class="top-label" data-i18n="menu">Menú</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section id="stage" class="stage" aria-label="Pantalla del juego">
+      <canvas id="canvas" width="800" height="600" tabindex="0"></canvas>
+      <div id="boot-overlay" class="boot-overlay" role="status" data-i18n="loading">Cargando MK 1 (1992)...</div>
+      <div id="drop-hint" class="drop-hint" hidden data-i18n="drop">Soltá tu archivo mk.zip acá</div>
+      <div class="rotate-hint" aria-hidden="true" data-i18n="rotate">Girá el celular para jugar en horizontal</div>
+      <section id="touch-pad" class="touch-pad" aria-label="Controles táctiles" hidden>
+        <div id="dpad" class="dpad" aria-label="Cruceta direccional">
+          <div class="dpad-ring">
+            <span class="dir dir-u">▲</span>
+            <span class="dir dir-r">▶</span>
+            <span class="dir dir-d">▼</span>
+            <span class="dir dir-l">◀</span>
+            <div id="dpad-knob" class="dpad-knob"></div>
+          </div>
+        </div>
+
+        <div class="touch-mid">
+          <button type="button" class="t-util" data-bit="10">START</button>
+          <button type="button" id="touch-menu-btn" class="t-util" data-i18n="pause_short">PAUSA</button>
+        </div>
+
+        <div class="touch-buttons">
+          <button type="button" class="t-btn t-atk" data-bit="4">PA<span>A</span></button>
+          <button type="button" class="t-btn t-blk" data-bit="5">BL<span>S</span></button>
+          <button type="button" class="t-btn t-atk" data-bit="6">PtA<span>D</span></button>
+          <button type="button" class="t-btn t-atk" data-bit="7">PB<span>Z</span></button>
+          <button type="button" class="t-btn t-blk" data-bit="9">BL2<span>X</span></button>
+          <button type="button" class="t-btn t-atk" data-bit="8">PtB<span>C</span></button>
+        </div>
+      </section>
+    </section>
+
+    <aside id="desktop-sidebar" class="sidebar" aria-label="Menú">
+      <div id="guide-root" class="guide-root">
+        <nav class="tab-bar" role="tablist">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="options" data-i18n="tab_options">Opciones</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="moves" data-i18n="tab_moves">Fatalities</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="controls" data-i18n="tab_controls">Controles</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="cheats" data-i18n="tab_cheats">Trucos</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="about" data-i18n="tab_about">Acerca de</button>
+        </nav>
+
+        <div class="tab-panels">
+          <section id="panel-options" class="tab-panel active" role="tabpanel">
+            <div class="ctrl-block">
+              <h2 data-i18n="game">Partida</h2>
+              <div class="btn-row">
+                <button id="restart-btn" type="button" class="btn btn-primary" data-i18n="restart">Reiniciar</button>
+                <button id="pause-btn" type="button" class="btn" data-i18n="pause">Pausa (Esc)</button>
+                <label for="rom-input" class="btn" data-i18n="load_rom">Cargar ROM</label>
+                <input id="rom-input" class="sr-only" type="file" multiple accept=".zip,.bin,.rom">
+              </div>
+            </div>
+
+            <div class="ctrl-block">
+              <h2 data-i18n="video_audio">Imagen y sonido</h2>
+              <label class="field-row">
+                <span data-i18n="video_filter">Filtro de video</span>
+                <select id="shader-select" title="F4">
+                  <option value="0" data-i18n="sh_sharp">Nítido</option>
+                  <option value="1" data-i18n="sh_smooth">Suavizado</option>
+                  <option value="2">Scanlines</option>
+                  <option value="3" selected>CRT</option>
+                  <option value="4" data-i18n="sh_curved">CRT curvo</option>
+                </select>
+              </label>
+              <div class="field-row">
+                <span data-i18n="volume">Volumen</span>
+                <span class="vol-wrap">
+                  <button id="mute-btn" type="button" class="btn btn-icon" aria-label="Mute">🔊</button>
+                  <input id="volume-slider" type="range" min="0" max="100" value="80" aria-label="Volumen">
+                </span>
+              </div>
+            </div>
+
+            <div class="ctrl-block">
+              <h2 data-i18n="interface">Interfaz</h2>
+              <label class="switch-row">
+                <input id="touch-toggle" type="checkbox">
+                <span data-i18n="touch_pad">Controles táctiles sobre el juego</span>
+              </label>
+              <label class="field-row">
+                <span data-i18n="language">Idioma</span>
+                <select id="lang-select">
+                  <option value="es">Español</option>
+                  <option value="en">English</option>
+                </select>
+              </label>
+            </div>
+          </section>
+
+          <section id="panel-moves" class="tab-panel" role="tabpanel" hidden>
+            <div id="fighter-pills" class="fighter-pills"></div>
+            <div id="fighter-card" class="fighter-card"></div>
+          </section>
+
+          <section id="panel-controls" class="tab-panel" role="tabpanel" hidden>
+            <div class="ctrl-block">
+              <h2 data-i18n="p1_keys">Jugador 1 (Teclado)</h2>
+              <div class="cabinet-map">
+                <div class="arrows-grid">
+                  <span></span><kbd>↑</kbd><span></span>
+                  <kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd>
+                </div>
+                <div class="buttons-grid">
+                  <div class="keycap"><kbd>A</kbd><span data-i18n="hp">Piña alta</span></div>
+                  <div class="keycap"><kbd>S</kbd><span data-i18n="bl">Bloqueo</span></div>
+                  <div class="keycap"><kbd>D</kbd><span data-i18n="hk">Patada alta</span></div>
+                  <div class="keycap"><kbd>Z</kbd><span data-i18n="lp">Piña baja</span></div>
+                  <div class="keycap"><kbd>X</kbd><span data-i18n="bl2">Bloqueo 2</span></div>
+                  <div class="keycap"><kbd>C</kbd><span data-i18n="lk">Patada baja</span></div>
+                </div>
+              </div>
+              <p class="ctrl-note"><kbd>Enter</kbd> / <kbd>1</kbd> Start · <kbd>Esc</kbd> <span data-i18n="pause_menu">Pausa</span></p>
+            </div>
+
+            <div class="ctrl-block">
+              <h2 data-i18n="p2_keys">Jugador 2 (Teclado)</h2>
+              <p class="ctrl-note"><span data-i18n="move">Mover</span>: <kbd>I</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> · <kbd>U</kbd> <kbd>O</kbd> <kbd>P</kbd> · <kbd>N</kbd> <kbd>M</kbd> <kbd>,</kbd> · Start <kbd>2</kbd></p>
+            </div>
+
+            <div class="ctrl-block">
+              <h2 data-i18n="pad_title">Joystick y atajos</h2>
+              <p class="ctrl-note" data-i18n="pad_help">Joystick USB/Bluetooth: se detecta solo al apretar un botón. X piña alta · Y patada alta · A piña baja · B patada baja · LB/RB bloqueo · LT/RT bloqueo 2 · Start.</p>
+              <p class="ctrl-note"><kbd>F4</kbd> <span data-i18n="video_filter">Filtro de video</span> · <kbd>F3</kbd> <span data-i18n="reset_board">Reiniciar placa</span> · <kbd>F11</kbd> <span data-i18n="fullscreen">Pantalla completa</span></p>
+            </div>
+          </section>
+
+          <section id="panel-cheats" class="tab-panel" role="tabpanel" hidden>
+            <div class="ctrl-block">
+              <h2 data-i18n="live_cheats">Trucos en vivo</h2>
+              <label class="switch-row">
+                <input type="checkbox" data-cheat="energy1">
+                <span data-i18n="energy1">Energía infinita J1</span>
+              </label>
+              <label class="switch-row">
+                <input type="checkbox" data-cheat="energy2">
+                <span data-i18n="energy2">Energía infinita J2 / CPU</span>
+              </label>
+              <label class="switch-row">
+                <input type="checkbox" data-cheat="pit">
+                <span data-i18n="pit">Pelear siempre en The Pit (para Reptile)</span>
+              </label>
+            </div>
+
+            <div class="ctrl-block">
+              <h2 data-i18n="dips">Interruptores de la placa (DIP)</h2>
+              <label class="switch-row">
+                <input type="checkbox" data-dip="blood" checked>
+                <span data-i18n="blood">Sangre activada</span>
+              </label>
+              <label class="switch-row">
+                <input type="checkbox" data-dip="violence" checked>
+                <span data-i18n="violence">Violencia y Fatalities</span>
+              </label>
+              <label class="switch-row">
+                <input type="checkbox" data-dip="free_play" checked>
+                <span data-i18n="free_play">Juego libre (sin fichas)</span>
+              </label>
+            </div>
+
+            <div class="ctrl-block">
+              <h2 data-i18n="progress">Progreso y placa</h2>
+              <div class="btn-row">
+                <button id="save-nv-btn" type="button" class="btn" data-i18n="save_cmos">Guardar CMOS</button>
+                <button id="reset-btn" type="button" class="btn" data-i18n="reset_board">Reiniciar placa</button>
+              </div>
+              <p id="save-status" class="ctrl-note" data-i18n="autosave">Guardado automático activo en IndexedDB.</p>
+            </div>
+          </section>
+
+          <section id="panel-about" class="tab-panel" role="tabpanel" hidden>
+            <div class="ctrl-block about">
+              <h2>MK 1 · 1992</h2>
+              <p class="about-by">By <strong>DotNexus</strong></p>
+              <p class="ctrl-note" data-i18n="about_desc">Motor propio que emula la placa arcade Midway T-Unit de Mortal Kombat (1992) y corre en el navegador con WebAssembly. No incluye ROMs: tenés que cargar tu propio mk.zip.</p>
+            </div>
+            <div class="ctrl-block">
+              <h2 data-i18n="license">Licencia</h2>
+              <p class="ctrl-note" data-i18n="license_text">Código del proyecto bajo CC BY-NC-SA 4.0 © 2026 DotNexus: uso no comercial, con crédito y misma licencia en los derivados. Mortal Kombat es una marca de sus respectivos dueños; este proyecto no está afiliado a ellos ni distribuye su contenido.</p>
+            </div>
+            <div class="ctrl-block">
+              <h2 data-i18n="third_party">Licencias de terceros</h2>
+              <ul class="license-list">
+                <li><strong>MAME</strong> · TMS34010 (Alex Pasadyn, Zsolt Vasvari), MC6809 (Nathan Woods), OKI ADPCM (Andrew Gardner, Aaron Giles) · BSD-3-Clause</li>
+                <li><strong>ymfm</strong> · YM2151 · © 2021 Aaron Giles · BSD-3-Clause</li>
+                <li><strong>miniz</strong> · ZIP · © Rich Geldreich, RAD Game Tools, Valve Software · MIT</li>
+                <li><strong>SDL2</strong> · © Sam Lantinga · zlib</li>
+                <li><strong>Emscripten</strong> · MIT / NCSA</li>
+              </ul>
+            </div>
+          </section>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <dialog id="guide-dialog" class="guide-dialog" closedby="any" aria-label="Menú">
+    <div class="dialog-head">
+      <strong data-i18n="menu">Menú</strong>
+      <button id="close-dialog-btn" type="button" class="btn" data-i18n="close">Cerrar</button>
+    </div>
+    <div id="dialog-guide-host" class="dialog-body"></div>
+  </dialog>
+
+  <script src="app.js?v=7"></script>
+  <script async src="mk1.js?v=7"></script>
+</body>
+</html>
